@@ -174,25 +174,69 @@
     .hero-cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 
     /* Hero Right Brand Showcase Card */
+   /* Hero Right Brand Showcase Card — Seamless Premium Look */
     .hero-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 246, 253, 0.98) 100%);
+      background: linear-gradient(155deg, #FFFFFF 0%, #F4F7FC 60%, #EBF2FC 100%);
       border: 2px solid var(--royal-gold);
-      border-radius: var(--radius-lg); padding: 24px; text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 35px rgba(212, 175, 55, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(212, 175, 55, 0.25);
       transition: var(--transition);
       color: var(--royal-blue);
+      position: relative;
+      overflow: hidden;
     }
-    .hero-card:hover { transform: translateY(-4px); }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--royal-blue), var(--saffron), var(--royal-gold));
+    }
+    .hero-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 68px rgba(0, 0, 0, 0.5), 0 0 45px rgba(242, 107, 29, 0.3);
+    }
     .hero-poster-img {
-      width: 100%; height: auto; max-height: 310px; object-fit: contain;
-      border-radius: 14px; background: #FFFFFF; padding: 12px;
-      border: 1px solid rgba(6, 38, 102, 0.1);
-      margin-bottom: 14px; display: block;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 18px;
+      display: block;
+      /* આનાથી લોગોની પાછળનું ગ્રે/સફેદ બેકગ્રાઉન્ડ ગાયબ થઈને કાર્ડમાં ભળી જશે */
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) saturate(1.08);
     }
-    .hero-card-caption { font-size: 0.96rem; font-weight: 800; color: var(--royal-blue); margin-bottom: 10px; }
-    .values-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .value-tag { font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--bg-tint); border: 1px solid rgba(6, 38, 102, 0.18); color: var(--royal-blue); }
-
+    .hero-card-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(6, 38, 102, 0.18), transparent);
+      margin: 14px 0 16px;
+    }
+    .hero-card-caption {
+      font-family: var(--font-heading);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--royal-blue);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+    .values-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .value-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(6, 38, 102, 0.16);
+      color: var(--royal-blue);
+      box-shadow: 0 2px 6px rgba(6, 38, 102, 0.05);
+    }
     /* International Trust Metrics Strip */
     .trust-strip {
       background: #FFFFFF; border-bottom: 1px solid var(--border-light);
